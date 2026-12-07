@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3dcd5">
+  <title>Happy Sweet Eighteen ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4ded7;
+      --paper-light: #faeae4;
+      --rose: #b87568;
+      --rose-dark: #89564f;
+      --ink: #76514d;
+      --blush: #e9b6ad;
+      --white: #fffaf7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      color: var(--ink);
+      background: var(--paper-light);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(24px, 5vw, 75px);
+      padding: 100px clamp(22px, 6vw, 92px) 70px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 8% 8%, #e9c4ba 0, transparent 30%),
+        radial-gradient(ellipse at 95% 90%, #e8b9b1 0, transparent 28%),
+        linear-gradient(115deg, #f0d7d0, #f8e7df 56%, #f2d9d2);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+      filter: blur(1px); opacity: .3;
+    }
+    .hero::before { width: 340px; height: 340px; background: #fff4ed; top: -190px; right: 12%; }
+    .hero::after { width: 280px; height: 280px; background: #dca49b; bottom: -190px; left: 22%; }
+    .top-nav {
+      position: absolute; z-index: 5; top: 30px; right: clamp(22px, 6vw, 92px);
+      display: flex; gap: clamp(18px, 3vw, 36px); align-items: center;
+      border-bottom: 1px solid #b9877c; padding: 0 4px 12px;
+      font-size: .78rem; color: #805d57;
+    }
+    .top-nav a { transition: color .2s; }
+    .top-nav a:hover { color: #bd766b; }
+    .photo-stage { min-width: 0; position: relative; z-index: 2; padding: 25px 16px 28px; }
+    .paper-back {
+      position: absolute; width: 78%; height: 85%; top: 3%; left: 11%;
+      background: #d8b9ad; transform: rotate(-8deg); box-shadow: 0 12px 24px #85584b20;
+    }
+    .paper-back::after {
+      content: ""; position: absolute; inset: 13px; border: 1px solid #f6e4dc;
+    }
+    .photo-frame {
+      width: min(100%, 540px); margin: auto; position: relative; z-index: 2;
+      padding: 15px 15px 34px; background: #f8f8f4;
+      transform: rotate(-8deg); box-shadow: 0 18px 28px #69483d3d;
+      transition: transform .5s ease;
+    }
+    .photo-frame:hover { transform: rotate(-4deg) translateY(-5px); }
+    .photo-frame img {
+      display: block; width: 100%; aspect-ratio: 1.08 / .82; object-fit: cover;
+      object-position: center 36%; background: #d7b9ae;
+    }
+    .photo-caption { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font: italic 13px "Playfair Display", serif; color: #a17b70; }
+    .tape {
+      position: absolute; z-index: 3; width: 105px; height: 30px; top: 4px; left: 4%;
+      transform: rotate(-17deg); background: #d6b9a9a8; box-shadow: 0 2px 5px #80645b12;
+    }
+    .flower {
+      position: absolute; z-index: 4; font-size: clamp(70px, 11vw, 130px);
+      line-height: 1; filter: drop-shadow(0 7px 6px #7c50402b);
+      animation: sway 5s ease-in-out infinite;
+    }
+    .flower.one { top: -34px; right: 1%; transform: rotate(18deg); }
+    .flower.two { bottom: -32px; left: -5%; transform: rotate(-24deg); animation-delay: -2s; }
+    .hero-copy { position: relative; z-index: 2; text-align: center; max-width: 520px; justify-self: center; }
+    .small-line { font-size: .73rem; text-transform: uppercase; letter-spacing: .25em; color: #9c7169; margin-bottom: 19px; }
+    h1 {
+      color: var(--rose); font: 700 clamp(3rem, 6.2vw, 5.6rem)/.91 "Playfair Display", serif;
+      letter-spacing: -.045em; text-shadow: 0 2px 0 #fff4ed80;
+    }
+    h1 span { display: block; color: var(--rose-dark); }
+    .save-date { font: italic 1.2rem "Playfair Display", serif; margin: 25px 0 8px; color: #986c63; }
+    .intro { max-width: 330px; margin: 0 auto; color: #85665f; font-size: .82rem; line-height: 1.7; }
+    .date {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      margin: 29px auto 25px; color: var(--rose); font: 600 clamp(1.2rem, 3vw, 1.8rem) "Playfair Display", serif;
+    }
+    .date strong { font-size: clamp(2.8rem, 5vw, 4rem); line-height: 1; color: #80544d; font-weight: 600; }
+    .date .divider { height: 48px; width: 1px; background: #b98579; }
+    .more-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 7px 25px 9px; border-radius: 999px; background: #b87568; color: #fff5ef;
+      font: 600 1.35rem "Playfair Display", serif; box-shadow: 0 8px 18px #9b62542b;
+      transition: transform .25s, background .25s;
+    }
+    .more-btn:hover { transform: translateY(-4px); background: #9e655b; }
+    .scroll-note { position: absolute; bottom: 19px; left: 50%; transform: translateX(-50%); font-size: .65rem; letter-spacing: .2em; color: #a17a71; }
+    section { padding: 88px 22px; }
+    .section-inner { width: min(100%, 1000px); margin: auto; }
+    .section-kicker { text-align: center; color: #b87568; font-size: .7rem; text-transform: uppercase; letter-spacing: .22em; margin-bottom: 12px; }
+    .section-title { text-align: center; color: #80544d; font: 600 clamp(2.1rem, 5vw, 3.3rem) "Playfair Display", serif; margin-bottom: 15px; }
+    .section-text { text-align: center; max-width: 620px; margin: 0 auto 36px; color: #92746d; line-height: 1.8; font-size: .92rem; }
+    .letter-section { background: #fff9f5; }
+    .letter-card {
+      max-width: 760px; margin: auto; padding: clamp(27px, 5vw, 52px);
+      background: #fffdf9; border: 1px solid #ead1c8; box-shadow: 0 15px 40px #80544d12;
+      border-radius: 5px 25px 5px 25px; position: relative;
+    }
+    .letter-card::after { content: "♡"; position: absolute; right: 23px; top: 13px; color: #d49b8e; font: 2rem Georgia; }
+    .letter-card p { line-height: 2; color: #856b64; margin-bottom: 14px; }
+    .letter-card .dear, .sign { color: #b87568; font: italic 1.35rem "Playfair Display", serif; }
+    .sign { margin-top: 24px; }
+    .gallery-section { background: #f4ded7; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .gallery-item { background: #fffaf7; padding: 10px 10px 22px; box-shadow: 0 12px 28px #80544d19; transform: rotate(-2deg); transition: transform .3s; }
+    .gallery-item:nth-child(2) { transform: rotate(2deg); }
+    .gallery-item:nth-child(3) { transform: rotate(-1deg); }
+    .gallery-item:hover { transform: translateY(-7px) rotate(0); }
+    .gallery-item img { width: 100%; aspect-ratio: 4/4.5; object-fit: cover; display: block; background: #e6c5bb; }
+    .gallery-item p { text-align: center; font: italic 1.05rem "Playfair Display", serif; color: #986b62; padding-top: 13px; }
+
+    /* Styling Khusus Section Permintaan Maaf */
+    .apology-section {
+      background: linear-gradient(180deg, #fff9f5 0%, #f9e8e2 100%);
+      position: relative;
+    }
+    .apology-envelope {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1.5px dashed #d6a498;
+      border-radius: 20px;
+      padding: clamp(28px, 5vw, 48px);
+      text-align: center;
+      position: relative;
+      box-shadow: 0 16px 36px rgba(137, 86, 79, 0.08);
+    }
+    .wax-seal {
+      width: 54px;
+      height: 54px;
+      background: var(--rose);
+      color: #fffaf7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin: -54px auto 20px;
+      box-shadow: 0 6px 15px rgba(184, 117, 104, 0.35);
+      border: 3px solid #fffdf9;
+    }
+    .apology-quote {
+      font: italic 1.25rem "Playfair Display", serif;
+      color: var(--rose-dark);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .apology-body {
+      color: #856b64;
+      font-size: .93rem;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+    .forgive-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-height: 48px;
+    }
+    .btn-forgive {
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 600;
+      font-size: .88rem;
+      transition: all .25s ease;
+    }
+    .btn-yes {
+      background: var(--rose);
+      color: #fffaf7;
+      box-shadow: 0 8px 18px rgba(184, 117, 104, 0.28);
+    }
+    .btn-yes:hover {
+      background: var(--rose-dark);
+      transform: translateY(-2px);
+    }
+    .btn-no {
+      background: transparent;
+      color: #9c7169;
+      border: 1px solid #d6a498;
+    }
+    .btn-no:hover {
+      background: #faeae4;
+    }
+    .forgive-response {
+      display: none;
+      margin-top: 20px;
+      padding: 14px 20px;
+      background: #faeae4;
+      border-radius: 12px;
+      color: var(--rose-dark);
+      font: italic 1.05rem "Playfair Display", serif;
+      animation: fadeIn .4s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer { padding: 26px 18px; text-align: center; background: #e9c9c0; color: #8d625a; font-size: .78rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes sway { 0%,100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -8px; rotate: 5deg; } }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 105px 22px 58px; }
+      .top-nav { top: 24px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; gap: 20px; }
+      .photo-stage { width: min(100%, 470px); margin: 0 auto; padding: 20px 12px; }
+      .photo-frame { width: 88%; }
+      .flower.one { right: 0; top: -28px; }
+      .flower.two { bottom: -22px; left: -2%; }
+      .hero-copy { padding-bottom: 5px; }
+      h1 { font-size: clamp(3.3rem, 13vw, 5.2rem); }
+      .scroll-note { display: none; }
+      section { padding: 68px 18px; }
+    }
+    @media (max-width: 520px) {
+      .top-nav { gap: 15px; font-size: .72rem; }
+      .photo-frame { padding: 10px 10px 29px; }
+      .flower { font-size: 75px !important; }
+      .date { gap: 12px; margin: 24px auto 22px; }
+      .date .divider { height: 40px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 13px; }
+      .gallery-item:last-child { grid-column: 1 / -1; width: 68%; justify-self: center; }
+      .gallery-item p { font-size: .9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="beranda">
+    <nav class="top-nav" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#ucapan">Kartu Ucapan</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#maaf">Permintaan Maaf</a>
+    </nav>
+
+    <div class="photo-stage">
+      <div class="paper-back"></div>
+      <div class="tape"></div>
+      <div class="photo-frame">
+        <!-- Foto dummy sementara. Ganti URL src ini dengan foto pasanganmu sendiri. -->
+        <img src="asset/1.jpeg" alt="Foto dummy untuk pigura">
+        <div class="photo-caption">a lovely memory ♡</div>
+      </div>
+      <span class="flower one" aria-hidden="true">🌺</span>
+      <span class="flower two" aria-hidden="true">🌸</span>
+    </div>
+
+    <div class="hero-copy">
+      <p class="small-line">A day made just for you</p>
+      <h1>Happy Sweet <span>Eighteen</span></h1>
+      <p class="save-date">Save the Date!</p>
+      <p class="intro">Hari istimewa untuk seseorang yang begitu berharga. Semoga hari ini dipenuhi senyum, cinta, dan segala hal indah yang pantas adek dapatkan.</p>
+      <div class="date" aria-label="18 Desember 2026">
+        <span>DEC</span><i class="divider"></i><strong>18</strong><i class="divider"></i><span>2026</span>
+      </div>
+      <a class="more-btn" href="#ucapan">more</a>
+    </div>
+    <div class="scroll-note">SCROLL DOWN · WITH LOVE</div>
+  </header>
+
+  <main>
+    <section class="letter-section" id="ucapan">
+      <div class="section-inner">
+        <p class="section-kicker reveal">A little letter for you</p>
+        <h2 class="section-title reveal">Untuk seseorang yang spesial</h2>
+        <p class="section-text reveal">Di hari yang istimewa ini, ada pesan kecil yang ingin kusampaikan dari hati.</p>
+        <article class="letter-card reveal">
+          <p class="dear">Hai,Happy birthday dedee manisssss! ♡</p>
+          <p>Selamat datang di usia 18 tahun. Semoga babak baru dalam hidup adek dipenuhi cerita yang menyenangkan, kesempatan yang baik, dan orang-orang yang selalu tulus menyayangimu.</p>
+          <p>Terima kasih sudah menjadi dirimu yang luar biasa. Jangan takut untuk bermimpi lebih tinggi, mencoba hal baru, dan melangkah menuju semua hal yang adek inginkan. Kalau suatu hari terasa berat, semoga adek selalu ingat bahwa adek jauh lebih kuat dari yang adek kira.</p>
+          <p>Semoga senyummu selalu punya alasan untuk hadir. Teruslah tumbuh, bersinar, dan menjadi versi terbaik dari dirimu sendiri. Mas berharap bisa ikut menyaksikan banyak kebahagiaan yang menunggu adek di depan sana.</p>
+          <p class="sign">With love, always. ♡</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="galeri">
+      <div class="section-inner">
+        <p class="section-kicker reveal">Moments to remember</p>
+        <h2 class="section-title reveal">Little Gallery</h2>
+        <p class="section-text reveal">Sedikit foto untuk mengingat kenangan maupun moment-moment indah yang pernah kita lalui</p>
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal">
+            <img src="asset/5.jpeg" alt="Foto galeri dummy satu">
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="asset/2.jpeg" alt="Foto galeri dummy dua">
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="asset/6.jpeg" alt="Foto galeri dummy tiga">
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="asset/7.jpeg" alt="Foto galeri dummy empat">
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="asset/4.jpeg" alt="Foto galeri dummy lima">
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="asset/3.jpeg" alt="Foto galeri dummy enam">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Tambahan: Permintaan Maaf -->
+    <section class="apology-section" id="maaf">
+      <div class="section-inner">
+        <p class="section-kicker reveal">A sincere note</p>
+        <h2 class="section-title reveal">Dari Hati yang Paling Dalam</h2>
+        <p class="section-text reveal">Sebelum melangkah lebih jauh di usia yang baru, izinkan mas menyampaikan satu hal kecil ini.</p>
+        
+        <div class="apology-envelope reveal">
+          <div class="wax-seal" aria-hidden="true">🕊️</div>
+          <p class="apology-quote">“Maaf untuk setiap hal kecil yang pernah membuat dede kecewa.”</p>
+          <p class="apology-body">
+            Mas sadar, mas bukan orang yang selalu sempurna. Mas minta maaf kalau selama ini ada kata-kata maupun ucapan dari mas yang nyakitin dede, sikapnya mas yang kadang keras kepala, atau waktu-waktu di mana mas kurang peka sama dede. Di hari ulang tahunnya dede manis yang ke-18 ini, mas cuma pengen kita mulai lembaran baru dengan hati yang lebih lega dan senyum yang lebih tulus.
+          </p>
+          
+          <div class="forgive-actions" id="forgiveActions">
+            <button type="button" class="btn-forgive btn-yes" id="btnForgiveYes">Iya, dimaafin kok ♡</button>
+            <button type="button" class="btn-forgive btn-no" id="btnForgiveNo">Masih mikir...</button>
+          </div>
+          <div class="forgive-response" id="forgiveResponse">
+            Makasih banyak sudah mau memaafkan! Janji bakal berusaha jadi lebih baik lagi ke depannya. Selamat ulang tahun sekali lagi ♡
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with love, Hanya untuk dedee cantikk. · 18 December 2026</footer>
+
+  <script>
+    // Animasi muncul perlahan saat bagian halaman terlihat.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      revealObserver.observe(element);
+    });
+
+    // Interaksi tombol pada section Permintaan Maaf
+    const btnYes = document.getElementById("btnForgiveYes");
+    const btnNo = document.getElementById("btnForgiveNo");
+    const responseBox = document.getElementById("forgiveResponse");
+    const noTexts = [
+      "Yakin masih mikir?",
+      "Ayolah, hari ini ulang tahun lho...",
+      "Masa nggak dimaafin sih? 🥺",
+      "Tombol kiri lebih lucu lho!",
+      "Oke deh, klik yang kiri aja ya ♡"
+    ];
+    let noClickCount = 0;
+
+    btnYes.addEventListener("click", () => {
+      responseBox.style.display = "block";
+      btnNo.style.display = "none";
+      btnYes.textContent = "Dimaafkan ♡";
+    });
+
+    btnNo.addEventListener("click", () => {
+      btnNo.textContent = noTexts[noClickCount % noTexts.length];
+      noClickCount++;
+      // Sedikit memperbesar tombol 'Iya' setiap kali tombol 'Masih mikir' diklik
+      const currentScale = 1 + Math.min(noClickCount * 0.08, 0.35);
+      btnYes.style.transform = `scale(${currentScale})`;
+    });
+  </script>
+</body>
+</html>
